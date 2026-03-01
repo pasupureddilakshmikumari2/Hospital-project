@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Life Care Hospital | Smart Patient Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand">
+          <div class="brand-mark">+</div>
+          <div>
+            <h1 class="brand-title">Life Care Hospital</h1>
+            <p class="brand-tagline" data-i18n="tagline">
+              Compassionate, Fast, and Trusted Care
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <label class="language-label" for="languageSelect" data-i18n="language">
+            Language
+          </label>
+          <select id="languageSelect" class="language-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="te">Telugu</option>
+          </select>
+          <a class="btn btn-secondary" href="#admin" data-i18n="adminNav">Admin</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-card">
+          <p class="eyebrow" data-i18n="heroBadge">Emergency Ready Hospital</p>
+          <h2 data-i18n="heroTitle">Hospital Management and Patient Referral Support</h2>
+          <p data-i18n="heroText">
+            Book doctor appointments, check medicine and diet guidance by disease,
+            and use voice commands for quick support during emergencies.
+          </p>
+          <div class="hero-buttons">
+            <a href="#appointment" class="btn btn-primary" data-i18n="bookNow">Book Appointment</a>
+            <a href="#emergency" class="btn btn-secondary" data-i18n="emergencyHelp">Emergency Help</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="quick-tile">
+            <h3 data-i18n="voiceSupportTitle">Voice Support</h3>
+            <p data-i18n="voiceSupportText">
+              Speak commands like "book appointment" or "emergency help."
+            </p>
+            <button id="voiceBtn" class="btn btn-primary" data-i18n="startVoice">
+              Start Voice Command
+            </button>
+            <p id="voiceStatus" class="voice-status" data-i18n="voiceIdle">
+              Voice assistant is idle.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="doctors" class="container section">
+        <div class="section-head">
+          <h2 data-i18n="doctorsTitle">Available Doctors</h2>
+          <p data-i18n="doctorsSubtitle">
+            Choose from specialists available this week.
+          </p>
+        </div>
+        <div id="doctorGrid" class="doctor-grid"></div>
+      </section>
+
+      <section id="appointment" class="container section">
+        <div class="section-head">
+          <h2 data-i18n="appointmentTitle">Doctor Appointment</h2>
+          <p data-i18n="appointmentSubtitle">
+            Fill basic details to reserve a consultation slot.
+          </p>
+        </div>
+        <form id="appointmentForm" class="card form-grid">
+          <label>
+            <span data-i18n="patientName">Patient Name</span>
+            <input type="text" id="patientName" required />
+          </label>
+          <label>
+            <span data-i18n="patientAge">Age</span>
+            <input type="number" id="patientAge" min="1" max="120" required />
+          </label>
+          <label>
+            <span data-i18n="selectDoctor">Select Doctor</span>
+            <select id="doctorSelect" required></select>
+          </label>
+          <label>
+            <span data-i18n="appointmentDate">Appointment Date</span>
+            <input type="date" id="appointmentDate" required />
+          </label>
+          <label class="full-width">
+            <span data-i18n="symptoms">Symptoms</span>
+            <textarea id="symptoms" rows="3" required></textarea>
+          </label>
+          <button class="btn btn-primary full-width" type="submit" data-i18n="confirmAppointment">
+            Confirm Appointment
+          </button>
+        </form>
+        <p id="appointmentMessage" class="info-message" aria-live="polite"></p>
+      </section>
+
+      <section id="medical" class="container section">
+        <div class="section-head">
+          <h2 data-i18n="medicalTitle">Medical List</h2>
+          <p data-i18n="medicalSubtitle">Common medicines and safe usage notes.</p>
+        </div>
+        <div id="medicalList" class="card list-card"></div>
+      </section>
+
+      <section id="diet" class="container section">
+        <div class="section-head">
+          <h2 data-i18n="dietTitle">Diet List by Disease</h2>
+          <p data-i18n="dietSubtitle">
+            Select a condition to view recommended food guidance.
+          </p>
+        </div>
+        <div class="card diet-box">
+          <label for="diseaseSelect" data-i18n="chooseDisease">Choose Disease</label>
+          <select id="diseaseSelect"></select>
+          <div id="dietResult" class="diet-result"></div>
+        </div>
+      </section>
+
+      <section id="emergency" class="container section">
+        <div class="section-head">
+          <h2 data-i18n="emergencyTitle">Emergency Referral Help</h2>
+          <p data-i18n="emergencySubtitle">
+            Quick referral details for patients and caretakers.
+          </p>
+        </div>
+        <div class="card emergency-card">
+          <p data-i18n="emergencyText">
+            In emergency, call hospital hotline immediately and keep patient details ready.
+          </p>
+          <ul>
+            <li data-i18n="emergency1">Emergency Hotline: +91-1800-450-900</li>
+            <li data-i18n="emergency2">Ambulance Desk: +91-1800-450-901</li>
+            <li data-i18n="emergency3">24x7 Trauma & ICU Unit Available</li>
+          </ul>
+          <button id="readEmergency" class="btn btn-secondary" data-i18n="readEmergency">
+            Read Emergency Instructions
+          </button>
+          <form id="referralForm" class="referral-form">
+            <label>
+              <span data-i18n="referralName">Referral Patient Name</span>
+              <input type="text" id="referralName" required />
+            </label>
+            <label>
+              <span data-i18n="referralContact">Caretaker Contact</span>
+              <input type="tel" id="referralContact" required />
+            </label>
+            <label class="full-width">
+              <span data-i18n="referralReason">Emergency Reason</span>
+              <textarea id="referralReason" rows="2" required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary full-width" data-i18n="submitReferral">
+              Submit Emergency Referral
+            </button>
+          </form>
+          <p id="referralMessage" class="info-message" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="admin" class="container section">
+        <div class="section-head">
+          <h2 data-i18n="adminTitle">Admin Dashboard</h2>
+          <p data-i18n="adminSubtitle">Manage doctors and monitor appointments and referrals.</p>
+        </div>
+
+        <div id="adminLoginCard" class="card admin-login-card">
+          <form id="adminLoginForm" class="admin-login-form">
+            <label>
+              <span data-i18n="adminUsername">Username</span>
+              <input type="text" id="adminUsername" required />
+            </label>
+            <label>
+              <span data-i18n="adminPassword">Password</span>
+              <input type="password" id="adminPassword" required />
+            </label>
+            <button type="submit" class="btn btn-primary full-width" data-i18n="adminLogin">
+              Admin Login
+            </button>
+          </form>
+          <p class="admin-note">Default demo credentials: <code>admin / admin123</code></p>
+          <p id="adminLoginMessage" class="info-message" aria-live="polite"></p>
+        </div>
+
+        <div id="adminPanel" class="admin-panel hidden">
+          <div class="card admin-toolbar">
+            <p id="adminWelcome"></p>
+            <div class="admin-toolbar-actions">
+              <button id="adminRefreshBtn" class="btn btn-secondary" data-i18n="adminRefresh">
+                Refresh Data
+              </button>
+              <button id="adminLogoutBtn" class="btn btn-primary" data-i18n="adminLogout">
+                Logout
+              </button>
+            </div>
+          </div>
+
+          <div class="card admin-card">
+            <h3 data-i18n="adminDoctorManage">Doctor Management</h3>
+            <form id="adminDoctorForm" class="admin-doctor-form">
+              <label>
+                <span data-i18n="adminDoctorName">Doctor Name</span>
+                <input id="newDoctorName" type="text" required />
+              </label>
+              <label>
+                <span data-i18n="adminDoctorSpecialty">Specialty</span>
+                <input id="newDoctorSpecialty" type="text" required />
+              </label>
+              <label>
+                <span data-i18n="adminDoctorTiming">Timing</span>
+                <input id="newDoctorTiming" type="text" required />
+              </label>
+              <button class="btn btn-primary" type="submit" data-i18n="adminAddDoctor">
+                Add Doctor
+              </button>
+            </form>
+            <div id="adminDoctorList" class="admin-list"></div>
+          </div>
+
+          <div class="card admin-card">
+            <h3 data-i18n="adminAppointments">Appointments</h3>
+            <div id="adminAppointmentList" class="admin-list"></div>
+          </div>
+
+          <div class="card admin-card">
+            <h3 data-i18n="adminReferrals">Referrals</h3>
+            <div id="adminReferralList" class="admin-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p data-i18n="footerText">
+          Life Care Hospital | Patient-first digital support system.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
